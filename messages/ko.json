@@ -1,11 +1,14 @@
 {
   "meta": {
     "title": "21days: 아이 습관을 함께 키우는 앱",
-    "description": "잔소리 대신 따뜻한 칭찬으로 21일의 변화를 시작해보세요."
+    "description": "아이와 함께 작은 루틴을 만들고 따뜻한 말로 서로의 성장을 응원해 보세요."
   },
   "homeMeta": {
-    "title": "아이 루틴 앱 · Family Board | 21days",
-    "description": "21days에서 아이와 하루 루틴을 정해 보세요. Pro의 Family Board에서 루틴을 한눈에 보고, 모은 칭찬 코인은 함께 정한 보상으로 바꿔요."
+    "title": "21days – 아이와 부모가 함께 성장하는 습관 앱",
+    "description": "아이와 함께 작은 생활습관을 만들고 따뜻하게 응원해 보세요. 맞춤형 루틴, 집중 타이머, 칭찬 코인과 Pro의 Family Board로 시작하는 우리 가족의 습관 앱.",
+    "shareTitle": "21days – 아이도, 부모도 자랍니다.",
+    "shareDescription": "작은 습관, 따뜻한 말 한마디. 아이와 함께 시작하는 좋은 하루.",
+    "shareImageAlt": "21days의 아이도, 부모도 자랍니다 슬로건과 Family Board 앱 화면"
   }
 }
 

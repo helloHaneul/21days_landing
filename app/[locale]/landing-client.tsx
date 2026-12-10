@@ -10,99 +10,66 @@ import { FREE_LIMITS } from "@/lib/plans";
 import PricingSection from "./pricing-section";
 
 const videoSrc = "/video.mp4";
+const dayStyles = [
+  "bg-orange-700 text-white",
+  "bg-orange-200 text-orange-950",
+  "bg-orange-50 text-orange-900 ring-1 ring-inset ring-orange-200",
+] as const;
 
 const copy = {
   ko: {
     localeLabel: "English",
     heroTitle: (
       <>
-        아이의 하루 루틴을 함께 만드는 앱,{" "}
-        <span className='text-orange-500'>21days</span>
+        아이의 좋은 습관,
+        <br />
+        <span className='text-orange-500'>부모의 따뜻한 응원.</span>
       </>
     ),
-    heroDescription:
-      "Family Board로 루틴을 한눈에 보고, 모은 칭찬 코인은 함께 정한 보상으로 바꿔요.",
+    heroDescription: "21days는 부모와 아이가 함께 만드는 습관 앱이에요. 작은 루틴을 정하고, Pro의 Family Board에서 아이가 오늘 할 일을 직접 확인하도록 도와주세요.",
     heroCtaIos: "iOS 앱 다운로드",
     heroCtaAndroid: "Android 앱 다운로드",
-    introTitle: (
-      <>
-        아이에게 건강한 루틴을 선물하고 싶은 엄마가
-        <br />
-        직접 만들어 먼저 효과를 봤습니다.
-      </>
-    ),
-    introDescription: (
-      <>
-        <span className='block [text-wrap:pretty]'>
-          아이의 하루를 바꾸고 싶은데, 방법은 자꾸 흔들릴 때가 있어요. 결국
-          중요한 건 완벽한 육아가 아니라, 실수해도 다시 돌아갈 수 있는
-          ‘흐름’이더라고요.
-        </span>
-        <span className='block mt-5 [text-wrap:pretty]'>
-          <span className='font-bold text-orange-500'>21days</span>는 루틴부터
-          집중 시간, 칭찬 보상까지 한 흐름으로 연결해, 아이가 “해냈다”는 경험을
-          쌓고 온 가족의 일상을 뿌듯하고 편안하게 돕습니다.
-        </span>
-      </>
-    ),
+    introTitle: "좋은 부모가 되고 싶었습니다.",
+    introDescription: [
+      "첫째 아이에게 언어 발달 지연이 있었을 때, 처음엔 아이에게 무엇을 더 가르쳐야 할지 고민했습니다.",
+      "그러다 부모인 저도 돌아보게 됐습니다. 아이를 얼마나 이해하고 있는지, 어떤 말을 건네고 어떤 하루를 함께 보내는지 생각해 봤습니다.",
+      "그 과정에서 아이만큼 부모도 자란다는 걸 배웠습니다. 아이는 좋은 생활습관을, 부모는 좋은 양육습관을 배워갑니다.",
+      "그 생각을 일상에서 실천하고 싶어 21days를 만들었습니다. 오늘 함께할 작은 약속 하나부터 시작해 보세요.",
+    ],
+    philosophyTitle: "아이와 부모가 함께 성장하는 세 가지 방법",
+    philosophy: [
+      ["좋은 양육습관", "아이에게 건네는 말 한마디부터 부모의 마음을 돌보는 일까지, 양육도 매일 조금씩 배워가는 과정이에요."],
+      ["우리 아이 바로 알기", "아이와 이야기하고, 관찰하고, 기록하며 우리 아이만의 속도와 가능성을 이해해요."],
+      ["좋은 생활습관", "작은 약속을 하나씩 실천하며 아이가 스스로 해내는 기쁨을 쌓아가요."],
+    ],
+    philosophyNote: "21days는 아이의 좋은 생활습관을 돕는 것부터 시작합니다.",
     featuresLabel: "Features",
-    featuresTitle: "핵심 기능 소개",
-    feature1Title: (
-      <>
-        스스로 해내는 기쁨,
-        <br />
-        맞춤형 루틴
-      </>
-    ),
-    feature1Lead: "아이의 눈높이에 맞춘 약속",
-    feature1Body:
-      "'어린이집 가방 정리하기', '장난감 치우기' 등 매일 해야 할 일을 아이와 함께 정해 보세요. 루틴을 완료할 때마다 터지는 귀여운 폭죽 화면이 아이의 성취감을 한껏 끌어올려 줍니다.",
+    featuresTitle: "아이와 함께 쓰는 21days",
+    feature1Title: "함께 정하는 작은 약속, 맞춤형 루틴",
+    feature1Lead: "스스로 해내는 기쁨",
+    feature1Body: "아이의 눈높이에 맞춰 오늘의 작은 약속을 함께 정해 보세요. 아이가 할 일을 직접 확인하고 실천할 수 있도록 돕고, 하나씩 해낸 순간을 함께 기뻐해주세요.",
     feature1ExamplesLabel: "예시",
-    feature1Examples: ["등원 준비 스스로 하기", "장난감 정리 습관 들이기"],
+    feature1Examples: ["아침에 세수하기", "놀고 난 장난감 정리하기", "잠들기 전 양치하기"],
     routineCardTitle: "아침 루틴",
     routineCardStatus: "2/3 완료",
-    feature2Title: (
-      <>
-        짧지만 강력한 몰입,
-        <br />
-        집중 타이머
-      </>
-    ),
-    feature2Lead: "스스로 해내는 시간의 마법",
-    feature2Body:
-      "약속된 시간 동안 한 가지 일에 집중하는 훈련을 도와줍니다. 타이머가 끝난 후 주어지는 달콤한 보상은 아이의 집중력을 자연스럽게 높여줍니다.",
+    feature2Title: "시간을 함께 정하는 집중 타이머",
+    feature2Lead: "시간을 이해하고 약속을 지키는 연습",
+    feature2Body: "아이에게는 5분, 10분이 아직 어렵게 느껴질 수 있어요. 아이와 시간을 미리 정하고, 타이머로 남은 시간을 눈으로 확인해 보세요.",
     feature2ExamplesLabel: "예시",
-    feature2Examples: [
-      "식사 시간 제자리에서 밥먹기",
-      "놀이터에서 약속한 시간만 놀기",
-    ],
+    feature2Examples: ["책 읽는 시간 정하기", "놀이터에서 놀 시간 약속하기"],
     timerLabel: "책 읽기 집중",
     timerCtaPause: "일시정지",
-    feature3Title: (
-      <>
-        확실한 동기부여,
-        <br />
-        달콤한 칭찬 코인
-      </>
-    ),
-    feature3Lead: "잘한 행동에는 확실한 칭찬을",
-    feature3Body:
-      "잔소리 대신 코인으로 보상해 주세요. 모은 코인으로 아이가 원하는 선물을 교환하며, 긍정적인 행동이 자연스럽게 '습관'으로 자리 잡습니다.",
+    feature3Title: "작은 노력을 기억하는 칭찬 코인",
+    feature3Lead: "따뜻한 말 한마디와 함께",
+    feature3Body: "아이가 처음 해낸 일과 다시 도전한 순간을 따뜻한 말과 칭찬 코인으로 함께 기뻐해주세요. 모은 코인은 아이와 함께 정한 보상으로 바꿀 수 있어요.",
     feature3ExamplesLabel: "예시",
-    feature3Examples: ["일어나자마자 세수하기", "스스로 양치하고 잠자리 준비"],
+    feature3Examples: ["새로운 반찬에 도전하기", "스스로 장난감 정리하기"],
     coinsCardTitle: "칭찬 코인",
     coinCardOne: "도전반찬 성공",
     coinCardTwo: "스스로 장난감 정리 성공",
     familyLabel: "Family",
-    familyTitle: (
-      <>
-        가족이 함께 관리할 때
-        <br />
-        육아는 더 쉬워집니다.
-      </>
-    ),
-    familyDescription:
-      "21days의 가족 기능은 ‘가족이 함께 관리하는 가치’를 제공합니다. 공동 보호자와 정보를 공유하고 같은 기준으로 아이를 도울 수 있어요.",
+    familyTitle: "아이의 성장은 온 가족이 함께하는 일입니다.",
+    familyDescription: "아이의 루틴과 약속, 작은 성취를 가족이 함께 살펴보세요. 보호자끼리 같은 약속을 이야기하고, 같은 방향으로 아이를 응원할 수 있어요. 돌봄의 부담은 나누고, 아이가 자라는 순간은 함께 기뻐해주세요.",
     familyBullets: [
       "공동 보호자 초대",
       "초대코드 생성/수락",
@@ -111,27 +78,15 @@ const copy = {
     ],
     familyNote:
       `Free에서도 자녀 최대 ${FREE_LIMITS.children}명, 자녀당 보호자 최대 ${FREE_LIMITS.guardiansPerChild}명과 함께할 수 있어요.`,
-    visionTitle: (
-      <>
-        매일의 작은 칭찬이
-        <br />
-        아이의 단단한 습관이 됩니다.
-      </>
-    ),
-    visionDescription: (
-      <>
-        심리학에서 말하는 습관 형성의 최소 기간, 21일.
-        <br />
-        저희는 이 21일의 여정을 통해 우리 아이들이
-        <br />
-        자기주도적인 삶을 살아갈 수 있는 힘을 즐겁게 키워나가기를 바랍니다.
-      </>
-    ),
+    visionLabel: "왜 21일인가요?",
+    visionTitle: "함께 성장하는 21일",
+    visionLead: "21일은 우리 가족이 작은 변화를 시작하는 시간이에요.",
+    visionDescription: "아이와 작은 약속을 만들고, 하루씩 실천해 보세요. 놓친 날이 있어도 다시 시작하며 우리 가족의 좋은 습관을 만들어가요.",
     outroTitle: (
       <>
-        우리 집 육아 풍경을 바꿀 21일,
+        작은 습관, 말 한마디.
         <br />
-        지금 바로 시작해 보세요.
+        아이에게 좋은 하루를 선물하세요.
       </>
     ),
     outroCta: "무료로 시작하기",
@@ -147,97 +102,55 @@ const copy = {
     localeLabel: "한국어",
     heroTitle: (
       <>
-        Kids Routine App with{" "}
-        <span className='text-orange-500'>Family Board</span> for Calmer Days
+        Good habits for kids.
+        <br />
+        <span className='text-orange-500'>Warm support from parents.</span>
       </>
     ),
-    heroDescription:
-      "See today’s routines at a glance on Family Board, and celebrate small wins with praise coins kids can trade for rewards.",
+    heroDescription: "21days is a routine app for kids and parents to use together. Start with a small routine and help your child see what’s next on Family Board with Pro.",
     heroCtaIos: "Download for iOS",
     heroCtaAndroid: "Download for Android",
-    introTitle: (
-      <>
-        Built by a mom
-        <br />
-        who wanted to gift healthy routines
-      </>
-    ),
-    introDescription: (
-      <>
-        <span className='block [text-wrap:pretty]'>
-          You want to change your child’s day, but your approach keeps wavering.
-          In the end, what matters isn’t perfect parenting—it’s a “flow” you can
-          come back to, even after you slip up.
-        </span>
-        <span className='block mt-5 [text-wrap:pretty]'>
-          <span className='font-bold text-orange-500'>21days</span> helps you
-          connect routines, focus time, and praise rewards into a single flow—so
-          your child can build more “I did it” moments and daily life feels
-          calmer and more encouraging for the whole family.
-        </span>
-      </>
-    ),
+    introTitle: "I wanted to be a good parent.",
+    introDescription: [
+      "When my first child experienced a delay in language development, I wondered what else I could teach them.",
+      "I began to look at my own habits, too. How well did I understand my child? What did I say to them, and how did we spend our days together?",
+      "I learned that parents grow alongside their children. Children build good daily habits, and parents build good parenting habits.",
+      "I built 21days to put that idea into practice. Start with one small promise you can make together today.",
+    ],
+    philosophyTitle: "Three ways children and parents grow together",
+    philosophy: [
+      ["Build good parenting habits", "Parenting is something we learn day by day, from the words we choose to how we care for ourselves."],
+      ["Get to know your child", "Talk, observe, and write down what you notice to understand how your child grows at their own pace."],
+      ["Build good daily habits", "Small promises give children chances to experience the joy of doing things for themselves."],
+    ],
+    philosophyNote: "21days starts by helping children build good daily habits.",
     featuresLabel: "Features",
-    featuresTitle: "What Makes 21days Work",
-    feature1Title: (
-      <>
-        The joy of doing it alone,
-        <br />
-        with personalized routines
-      </>
-    ),
-    feature1Lead: "Promises made at your child’s level",
-    feature1Body:
-      "Set daily tasks together, like packing a daycare bag or cleaning up toys. Every completed routine ends with a delightful celebration that boosts your child's sense of accomplishment.",
+    featuresTitle: "How families use 21days",
+    feature1Title: "Make small promises with custom routines",
+    feature1Lead: "The joy of doing it themselves",
+    feature1Body: "Choose a small promise that fits your child’s day. Help them check their routine and try each step on their own, then share in the joy of what they’ve done.",
     feature1ExamplesLabel: "Examples",
-    feature1Examples: ["Pack the daycare bag", "Clean up toys after play"],
+    feature1Examples: ["Wash up in the morning", "Put toys away after playing", "Brush teeth before bed"],
     routineCardTitle: "Morning Routine",
     routineCardStatus: "2/3 done",
-    feature2Title: (
-      <>
-        Short but powerful focus,
-        <br />
-        with a simple timer
-      </>
-    ),
-    feature2Lead: "The magic of finishing on your own",
-    feature2Body:
-      "Help your child practice focusing on one task for a set amount of time. The sweet reward at the end makes concentration feel natural and fun.",
+    feature2Title: "Agree on a time with the focus timer",
+    feature2Lead: "Practice understanding time and keeping promises",
+    feature2Body: "Five or ten minutes can be hard for young children to picture. Agree on a length of time together and use the timer to see how much is left.",
     feature2ExamplesLabel: "Examples",
-    feature2Examples: [
-      "Stay seated during meals",
-      "Play at the playground for the agreed time",
-    ],
+    feature2Examples: ["Pick a time for reading", "Agree on how long to stay at the playground"],
     timerLabel: "Reading Time",
     timerCtaPause: "Pause",
-    feature3Title: (
-      <>
-        Clear motivation,
-        <br />
-        with praise coins
-      </>
-    ),
-    feature3Lead: "Meaningful praise for good habits",
-    feature3Body:
-      "Use coins instead of nagging. As children collect coins and exchange them for rewards they choose, positive behavior starts to become a lasting habit.",
+    feature3Title: "Recognize small efforts with praise coins",
+    feature3Lead: "A little encouragement goes with every coin",
+    feature3Body: "When your child tries again or does something for the first time, celebrate the effort with a kind word and a praise coin. Your child can trade saved coins for a reward you’ve agreed on together.",
     feature3ExamplesLabel: "Examples",
-    feature3Examples: [
-      "Wake up and wash face",
-      "Brush teeth and get ready for bed",
-    ],
+    feature3Examples: ["Try a new food", "Put toys away independently"],
     coinsCardTitle: "Coins",
     coinCardOne: "Tried a new side dish",
     coinCardTwo: "Cleaned up toys on my own",
     familyLabel: "Family",
-    familyTitle: (
-      <>
-        When family manages together,
-        <br />
-        parenting gets lighter.
-      </>
-    ),
-    familyDescription:
-      "Family features are designed around the value of managing together—so caregivers stay aligned and children get consistent support.",
+    familyTitle: "Children grow with the support of the whole family.",
+    familyDescription: "Share your child’s routines, promises, and small wins with the people who care for them. Caregivers can agree on what to expect and offer consistent encouragement. Share the work of caring and the joy of watching your child grow.",
     familyBullets: [
       "Invite co-guardians",
       "Create/accept invite codes",
@@ -246,28 +159,15 @@ const copy = {
     ],
     familyNote:
       `Free includes up to ${FREE_LIMITS.children} children and up to ${FREE_LIMITS.guardiansPerChild} guardians per child.`,
-    visionTitle: (
-      <>
-        Small words of praise each day
-        <br />
-        become strong habits for life.
-      </>
-    ),
-    visionDescription: (
-      <>
-        In psychology, 21 days is often seen as the minimum window for habit
-        formation.
-        <br />
-        Through this 21-day journey, we hope children build the confidence
-        <br />
-        to live more independently and joyfully.
-      </>
-    ),
+    visionLabel: "Why 21 days?",
+    visionTitle: "21 days of growing together",
+    visionLead: "Twenty-one days give your family a place to start making small changes.",
+    visionDescription: "Make a small promise with your child and try it one day at a time. If you miss a day, start again and keep building habits together.",
     outroTitle: (
       <>
-        Parenting has no right answers.
+        Small habits, a kind word.
         <br />
-        But let 21days be your supportive companion.
+        Give your child a good day.
       </>
     ),
     outroCta: "Start for free",
@@ -418,25 +318,45 @@ export default function LandingClient() {
           </div>
         </section>
 
-        <section className='py-24 bg-gray-50'>
-          <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center'>
+        <section id='story' aria-labelledby='story-title' className='bg-gray-50 py-20 sm:py-24'>
+          <div className='mx-auto max-w-2xl px-4 text-center sm:px-6'>
             <motion.h2
+              id='story-title'
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className='text-3xl md:text-4xl font-bold mb-8 text-gray-900'
+              className='mb-8 text-3xl font-bold text-gray-900 md:text-4xl'
             >
               {t.introTitle}
             </motion.h2>
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className='text-lg md:text-xl text-gray-600 leading-relaxed'
+              className={`space-y-5 text-pretty text-base leading-relaxed text-gray-600 sm:text-lg ${
+                isEnglish ? "" : "break-keep"
+              }`}
             >
-              {t.introDescription}
-            </motion.p>
+              {t.introDescription.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </motion.div>
+          </div>
+        </section>
+
+        <section id='philosophy' aria-labelledby='philosophy-title' className='border-y border-orange-100 bg-orange-50/60 py-20 sm:py-24'>
+          <div className='mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'>
+            <h2 id='philosophy-title' className='mx-auto max-w-3xl text-balance text-center text-3xl font-bold sm:text-4xl'>
+              {t.philosophyTitle}
+            </h2>
+            <ul className='mt-10 grid gap-5 md:grid-cols-3'>
+              {t.philosophy.map(([title, description]) => (
+                <li key={title} className='rounded-3xl border border-orange-100 bg-white p-6 sm:p-7'>
+                  <h3 className='text-xl font-bold'>{title}</h3>
+                  <p className='mt-3 leading-7 text-gray-600'>{description}</p>
+                </li>
+              ))}
+            </ul>
+            <p className='mt-8 text-center font-semibold text-orange-800'>{t.philosophyNote}</p>
           </div>
         </section>
 
@@ -677,30 +597,40 @@ export default function LandingClient() {
 
         <section
           id='vision'
-          className='py-32 bg-gray-900 text-white text-center px-4 relative overflow-hidden'
+          aria-labelledby='vision-title'
+          className='bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8'
         >
-          <div className='absolute inset-0 opacity-10'>
-            <div className='absolute top-0 left-1/4 w-96 h-96 bg-orange-500 rounded-full mix-blend-screen filter blur-[100px]'></div>
-            <div className='absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-[100px]'></div>
-          </div>
-          <div className='max-w-3xl mx-auto relative z-10'>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className='text-4xl md:text-5xl lg:text-6xl font-bold mb-8 leading-tight'
-            >
-              {t.visionTitle}
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className='text-xl md:text-2xl text-gray-400 leading-relaxed font-medium'
-            >
-              {t.visionDescription}
-            </motion.p>
+          <div className='mx-auto max-w-6xl rounded-[32px] border border-orange-100 bg-orange-50/70 px-4 py-10 text-center sm:px-10 sm:py-14 lg:py-16'>
+            <header className='mx-auto max-w-4xl'>
+              <p className='mb-3 text-sm font-bold uppercase tracking-wider text-orange-800'>
+                {t.visionLabel}
+              </p>
+              <h2 id='vision-title' className='text-balance break-keep text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl'>
+                {t.visionTitle}
+              </h2>
+            </header>
+
+            <div aria-hidden='true' className='mx-auto my-8 grid max-w-xl grid-cols-7 place-items-center gap-x-1.5 gap-y-2.5 sm:my-10 sm:gap-x-4 sm:gap-y-4'>
+              {dayStyles.flatMap((style, week) =>
+                Array.from({length: 7}, (_, index) => {
+                  const day = week * 7 + index + 1;
+                  return (
+                    <span key={day} className={`grid aspect-square w-full max-w-14 place-items-center rounded-full text-xs font-semibold tabular-nums sm:max-w-16 sm:text-xl ${style}`}>
+                      {day}
+                    </span>
+                  );
+                }),
+              )}
+            </div>
+
+            <div className='mx-auto max-w-2xl'>
+              <p className='text-balance break-keep text-lg font-semibold text-gray-900 sm:text-xl'>
+                {t.visionLead}
+              </p>
+              <p className='mt-3 text-pretty break-keep leading-relaxed text-gray-600 sm:text-lg'>
+                {t.visionDescription}
+              </p>
+            </div>
           </div>
         </section>
 

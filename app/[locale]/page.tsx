@@ -15,12 +15,30 @@ export async function generateMetadata({params}: Props, parent: ResolvingMetadat
   ]);
   const title = t("title");
   const description = t("description");
+  const shareTitle = t("shareTitle");
+  const shareDescription = t("shareDescription");
+  const shareImage = {
+    url: `/og-home-${locale}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: t("shareImageAlt"),
+  };
 
   return {
     title,
     description,
-    openGraph: {...inherited.openGraph, title, description},
-    twitter: {...inherited.twitter, title, description},
+    openGraph: {
+      ...inherited.openGraph,
+      title: shareTitle,
+      description: shareDescription,
+      images: [shareImage],
+    },
+    twitter: {
+      ...inherited.twitter,
+      title: shareTitle,
+      description: shareDescription,
+      images: [shareImage],
+    },
     alternates: getLocaleAlternates(`/${locale}`),
   };
 }
