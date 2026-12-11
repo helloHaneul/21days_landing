@@ -41,8 +41,7 @@ const copy: Record<
         items: [
           {
             question: "21days는 무료로 어디까지 쓸 수 있나요?",
-            answer:
-              `무료 플랜에서는 자녀 최대 ${FREE_LIMITS.children}명, 자녀당 보호자 최대 ${FREE_LIMITS.guardiansPerChild}명, 자녀당 루틴 최대 ${FREE_LIMITS.routinesPerChild}개까지 이용할 수 있어요. Pro에서는 자녀 최대 ${PRO_LIMITS.children}명, 자녀당 보호자 최대 ${PRO_LIMITS.guardiansPerChild}명, 자녀당 루틴 최대 ${PRO_LIMITS.routinesPerChild}개로 한도가 늘어나고, Family Board와 보드 시작 알림·보호자 미시작 알림을 이용할 수 있어요.`,
+            answer: `무료 플랜에서는 자녀 최대 ${FREE_LIMITS.children}명, 자녀당 보호자 최대 ${FREE_LIMITS.guardiansPerChild}명, 자녀당 루틴 최대 ${FREE_LIMITS.routinesPerChild}개까지 이용할 수 있어요. Pro에서는 자녀 최대 ${PRO_LIMITS.children}명, 자녀당 보호자 최대 ${PRO_LIMITS.guardiansPerChild}명, 자녀당 루틴 최대 ${PRO_LIMITS.routinesPerChild}개로 한도가 늘어나고, Family Board와 보드 시작 알림·보호자 미시작 알림을 이용할 수 있어요.`,
             link: {
               href: "/ko#pricing",
               label: "Free·Pro 비교 보기",
@@ -50,8 +49,7 @@ const copy: Record<
           },
           {
             question: "부모 두 명이 같은 아이의 루틴을 볼 수 있나요?",
-            answer:
-              `네, 무료 플랜에서도 부모 두 명이 각자 계정으로 같은 아이의 루틴과 진행 상태를 볼 수 있어요. 한 보호자가 가족 기능에서 초대코드를 만들고, 다른 보호자가 앱에 코드를 입력하면 같은 자녀 프로필에 연결돼요. 무료 플랜은 자녀당 보호자 최대 ${FREE_LIMITS.guardiansPerChild}명, Pro는 최대 ${PRO_LIMITS.guardiansPerChild}명까지 연결할 수 있어요.`,
+            answer: `네, 무료 플랜에서도 부모 두 명이 각자 계정으로 같은 아이의 루틴과 진행 상태를 볼 수 있어요. 한 보호자가 가족 기능에서 초대코드를 만들고, 다른 보호자가 앱에 코드를 입력하면 같은 자녀 프로필에 연결돼요. 무료 플랜은 자녀당 보호자 최대 ${FREE_LIMITS.guardiansPerChild}명, Pro는 최대 ${PRO_LIMITS.guardiansPerChild}명까지 연결할 수 있어요.`,
             link: {
               href: "/ko#family-sharing",
               label: "가족 공유 기능 보기",
@@ -87,8 +85,7 @@ const copy: Record<
           },
           {
             question: "월간과 연간 구독은 기능이 다른가요?",
-            answer:
-              `두 구독은 동일한 Pro 기능을 제공하며 결제 주기만 다릅니다. 미국 스토어 기준 월간 ${PRO_US_PRICES.monthly}, 연간 ${PRO_US_PRICES.annual}이며 자동 갱신됩니다. 국가·지역·스토어에 따라 가격과 통화가 다를 수 있으니 실제 금액과 결제 조건은 앱 내 구독 화면에서 확인해 주세요.`,
+            answer: `두 구독은 동일한 Pro 기능을 제공하며 결제 주기만 다릅니다. 미국 스토어 기준 월간 ${PRO_US_PRICES.monthly}, 연간 ${PRO_US_PRICES.annual}이며 자동 갱신됩니다. 국가·지역·스토어에 따라 가격과 통화가 다를 수 있으니 실제 금액과 결제 조건은 앱 내 구독 화면에서 확인해 주세요.`,
           },
           {
             question: "기기 변경·재설치 시 구매 복원 경로는 무엇인가요?",
@@ -113,8 +110,7 @@ const copy: Record<
           {
             question:
               "구독 만료 이후에는 Free 한도를 초과한 자녀·루틴은 어떻게 처리되나요?",
-            answer:
-              `구독이 만료되어도 등록한 자녀·루틴과 기존 기록은 삭제되지 않습니다. 다만 계속 사용할 수 있는 범위는 Free 한도인 자녀 최대 ${FREE_LIMITS.children}명, 자녀별 활성 루틴 최대 ${FREE_LIMITS.routinesPerChild}개로 제한됩니다.`,
+            answer: `구독이 만료되어도 등록한 자녀·루틴과 기존 기록은 삭제되지 않습니다. 다만 계속 사용할 수 있는 범위는 Free 한도인 자녀 최대 ${FREE_LIMITS.children}명, 자녀별 활성 루틴 최대 ${FREE_LIMITS.routinesPerChild}개로 제한됩니다.`,
           },
         ],
       },
@@ -150,36 +146,56 @@ const copy: Record<
             answer: (
               <div className='space-y-4'>
                 <p>
-                  네. <strong>owner 계정의 미시작 경고 수신 기기로 등록된 부모폰</strong>에서{" "}
-                  <strong>설정 → Family Board → 보드 기기 설정 보기 → 등록된 보드 원격 해제</strong>를 이용해 주세요.
+                  네.{" "}
+                  <strong>
+                    owner 계정의 미시작 경고 수신 기기로 등록된 부모폰
+                  </strong>
+                  에서{" "}
+                  <strong>
+                    설정 → Family Board → 보드 기기 설정 보기 → 등록된 보드 원격
+                    해제
+                  </strong>
+                  를 이용해 주세요.
                 </p>
                 <p>
-                  해제하면 해당 보드의 루틴 시작 푸시 알림이 중단됩니다. 부모폰의 미시작 경고 설정은 유지되며, 기존 기기에서 Family Board 화면을 계속 사용하는 것도 가능합니다.
+                  해제하면 해당 보드의 루틴 시작 푸시 알림이 중단됩니다.
+                  부모폰의 미시작 경고 설정은 유지되며, 기존 기기에서 Family
+                  Board 화면을 계속 사용하는 것도 가능합니다.
                 </p>
                 <p>
-                  원격 해제 버튼이 보이지 않으면 현재 기기가 부모 미시작 경고 기기로 등록되어 있는지 확인해 주세요.
+                  원격 해제 버튼이 보이지 않으면 현재 기기가 부모 미시작 경고
+                  기기로 등록되어 있는지 확인해 주세요.
                 </p>
               </div>
             ),
           },
           {
-            question: "부모 미시작 경고를 받는 기기를 변경하거나 해제하려면 어떻게 하나요?",
+            question:
+              "부모 미시작 경고를 받는 기기를 변경하거나 해제하려면 어떻게 하나요?",
             answer: (
               <div className='space-y-4'>
                 <p>
                   Pro를 이용하는 owner 계정으로 로그인한 뒤,{" "}
-                  <strong>설정 → 알림 및 권한 설정 → 부모 폰 미시작 경고 기기</strong>에서 관리할 수 있습니다.
+                  <strong>
+                    설정 → 알림 및 권한 설정 → 부모 폰 미시작 경고 기기
+                  </strong>
+                  에서 관리할 수 있습니다.
                 </p>
                 <ul className='list-disc space-y-2 pl-5'>
                   <li>
-                    <strong>기기 변경:</strong> 새 부모폰에서 ‘이 기기를 부모 폰으로 등록’을 누르면 기존 기기 대신 새 기기로 알림이 연결됩니다. 기존 기기를 사용할 수 없어도 변경할 수 있습니다.
+                    <strong>기기 변경:</strong> 새 부모폰에서 ‘이 기기를 부모
+                    폰으로 등록’을 누르면 기존 기기 대신 새 기기로 알림이
+                    연결됩니다. 기존 기기를 사용할 수 없어도 변경할 수 있습니다.
                   </li>
                   <li>
-                    <strong>등록 해제:</strong> 현재 등록된 부모폰에서 ‘부모 폰 등록 해제’를 누르세요.
+                    <strong>등록 해제:</strong> 현재 등록된 부모폰에서 ‘부모 폰
+                    등록 해제’를 누르세요.
                   </li>
                 </ul>
                 <p>
-                  부모 미시작 경고는 계정당 1대에서만 받을 수 있으며, 기기 등록에는 알림 권한이 필요합니다. 등록·변경 직후에는 최대 5분 동안 다른 기기로 변경이 제한될 수 있습니다.
+                  부모 미시작 경고는 계정당 1대에서만 받을 수 있으며, 기기
+                  등록에는 알림 권한이 필요합니다. 등록·변경 직후에는 최대 5분
+                  동안 다른 기기로 변경이 제한될 수 있습니다.
                 </p>
               </div>
             ),
@@ -206,8 +222,7 @@ const copy: Record<
         items: [
           {
             question: "루틴은 무제한으로 등록해서 사용할 수 있나요?",
-            answer:
-              `자녀당 루틴은 Free에서 최대 ${FREE_LIMITS.routinesPerChild}개, Pro에서 최대 ${PRO_LIMITS.routinesPerChild}개를 등록할 수 있어요. 아이에게 맞는 루틴부터 조금씩 시작해 보세요.`,
+            answer: `자녀당 루틴은 Free에서 최대 ${FREE_LIMITS.routinesPerChild}개, Pro에서 최대 ${PRO_LIMITS.routinesPerChild}개를 등록할 수 있어요. 아이에게 맞는 루틴부터 조금씩 시작해 보세요.`,
           },
           {
             question: "루틴이 잘 안 지켜질 때는 어떻게 시작하면 좋을까요?",
@@ -255,6 +270,11 @@ const copy: Record<
               "Apple 로그인은 이메일 가리기 사용 시 별도 계정처럼 보일 수 있어요.",
             answer:
               "Apple의 ‘이메일 가리기’ 기능을 사용하면 일반 이메일 로그인과 다른 주소로 인식될 수 있어요. 이 경우 기존 이메일 계정과 자동으로 같은 계정으로 연결되지 않을 수 있으니 주의해주세요.",
+          },
+          {
+            question: "가입한 이메일을 잊으셨나요?",
+            answer:
+              "평소 사용하는 이메일 계정의 받은편지함과 스팸함에서 ‘21days’를 검색해 가입 인증 메일을 찾아보세요. 혹은 소셜 계정의 연결 목록에서 21days를 찾아보세요. Google의 연결된 앱, 카카오의 연결된 서비스 관리, Apple의 Apple로 로그인 목록을 확인합니다.",
           },
         ],
       },
@@ -324,8 +344,7 @@ const copy: Record<
         items: [
           {
             question: "How much can I do with 21days for free?",
-            answer:
-              `The Free plan supports up to ${FREE_LIMITS.children} children, ${FREE_LIMITS.guardiansPerChild} guardians per child, and ${FREE_LIMITS.routinesPerChild} routines per child. Pro raises those limits to ${PRO_LIMITS.children} children, ${PRO_LIMITS.guardiansPerChild} guardians per child, and ${PRO_LIMITS.routinesPerChild} routines per child. It also includes Family Board, board start reminders, and alerts for guardians when a routine hasn’t started.`,
+            answer: `The Free plan supports up to ${FREE_LIMITS.children} children, ${FREE_LIMITS.guardiansPerChild} guardians per child, and ${FREE_LIMITS.routinesPerChild} routines per child. Pro raises those limits to ${PRO_LIMITS.children} children, ${PRO_LIMITS.guardiansPerChild} guardians per child, and ${PRO_LIMITS.routinesPerChild} routines per child. It also includes Family Board, board start reminders, and alerts for guardians when a routine hasn’t started.`,
             link: {
               href: "/en#pricing",
               label: "Compare Free and Pro",
@@ -333,8 +352,7 @@ const copy: Record<
           },
           {
             question: "Can two parents see the same child’s routines?",
-            answer:
-              `Yes, two parents can use their own accounts to see the same child’s routines and progress on the Free plan. One guardian creates an invite code in the family section, and the other enters it in the app to connect to the same child profile. Free supports up to ${FREE_LIMITS.guardiansPerChild} guardians per child, and Pro supports up to ${PRO_LIMITS.guardiansPerChild}.`,
+            answer: `Yes, two parents can use their own accounts to see the same child’s routines and progress on the Free plan. One guardian creates an invite code in the family section, and the other enters it in the app to connect to the same child profile. Free supports up to ${FREE_LIMITS.guardiansPerChild} guardians per child, and Pro supports up to ${PRO_LIMITS.guardiansPerChild}.`,
             link: {
               href: "/en#family-sharing",
               label: "See how family sharing works",
@@ -371,16 +389,17 @@ const copy: Record<
           {
             question:
               "Do monthly and annual subscriptions include different features?",
-            answer:
-              `Both include the same Pro features and differ in billing interval. US store prices are ${PRO_US_PRICES.monthly} monthly and ${PRO_US_PRICES.annual} annually, with automatic renewal. Prices and currencies may vary by country, region, and store. Check the in-app subscription screen for your actual price and billing terms.`,
+            answer: `Both include the same Pro features and differ in billing interval. US store prices are ${PRO_US_PRICES.monthly} monthly and ${PRO_US_PRICES.annual} annually, with automatic renewal. Prices and currencies may vary by country, region, and store. Check the in-app subscription screen for your actual price and billing terms.`,
           },
           {
-            question: "How do I restore Pro after switching devices or reinstalling the app?",
+            question:
+              "How do I restore Pro after switching devices or reinstalling the app?",
             answer:
               "Sign in with the 21days account you subscribed with. If Pro does not appear, go to Settings → View Plans → Restore Purchases. Use the same Apple Account or Google Account you used to pay.",
           },
           {
-            question: "Can I use Pro on an iOS parent phone and an Android Family Board tablet?",
+            question:
+              "Can I use Pro on an iOS parent phone and an Android Family Board tablet?",
             answer:
               "Yes. Sign in with the same 21days account on iOS and Android to use your active Pro subscription on both devices. One purchase covers both platforms. Manage billing, renewal, and cancellation in the store where you first subscribed.",
           },
@@ -394,9 +413,9 @@ const copy: Record<
             },
           },
           {
-            question: "What happens to children and routines above the Free limits when Pro expires?",
-            answer:
-              `Your child profiles, routines, and existing records are kept when Pro expires. You can continue using up to ${FREE_LIMITS.children} child profiles and up to ${FREE_LIMITS.routinesPerChild} active routines per child under the Free plan.`,
+            question:
+              "What happens to children and routines above the Free limits when Pro expires?",
+            answer: `Your child profiles, routines, and existing records are kept when Pro expires. You can continue using up to ${FREE_LIMITS.children} child profiles and up to ${FREE_LIMITS.routinesPerChild} active routines per child under the Free plan.`,
           },
         ],
       },
@@ -425,45 +444,68 @@ const copy: Record<
             },
           },
           {
-            question: "How many Family Board devices can receive routine start reminders?",
+            question:
+              "How many Family Board devices can receive routine start reminders?",
             answer:
               "You can designate one Family Board device per account to receive routine start push notifications. Registering a new device sends those notifications to the new device.",
           },
           {
-            question: "Can I unregister a Family Board device from my parent phone?",
+            question:
+              "Can I unregister a Family Board device from my parent phone?",
             answer: (
               <div className='space-y-4'>
                 <p>
-                  Yes. On the parent phone registered to receive not-started alerts for the owner account, go to{" "}
-                  <strong>Settings → Family Board → View Board Device Settings → Remotely Unregister Board</strong>.
+                  Yes. On the parent phone registered to receive not-started
+                  alerts for the owner account, go to{" "}
+                  <strong>
+                    Settings → Family Board → View Board Device Settings →
+                    Remotely Unregister Board
+                  </strong>
+                  .
                 </p>
                 <p>
-                  This stops routine start push notifications on that board. The parent phone keeps its not-started alert settings, and the previous device can still display the Family Board screen.
+                  This stops routine start push notifications on that board. The
+                  parent phone keeps its not-started alert settings, and the
+                  previous device can still display the Family Board screen.
                 </p>
                 <p>
-                  If the remote unregister button is missing, check that your current device is registered to receive parent not-started alerts.
+                  If the remote unregister button is missing, check that your
+                  current device is registered to receive parent not-started
+                  alerts.
                 </p>
               </div>
             ),
           },
           {
-            question: "How do I switch or unregister the phone that receives not-started alerts?",
+            question:
+              "How do I switch or unregister the phone that receives not-started alerts?",
             answer: (
               <div className='space-y-4'>
                 <p>
                   Sign in with the owner account that has Pro and go to{" "}
-                  <strong>Settings → Notifications & Permissions → Parent Phone for Not-Started Alerts</strong>.
+                  <strong>
+                    Settings → Notifications & Permissions → Parent Phone for
+                    Not-Started Alerts
+                  </strong>
+                  .
                 </p>
                 <ul className='list-disc space-y-2 pl-5'>
                   <li>
-                    <strong>Switch devices.</strong> On the new phone, tap “Register This Device as the Parent Phone” to route alerts to it. You can do this even if you no longer have access to the previous phone.
+                    <strong>Switch devices.</strong> On the new phone, tap
+                    “Register This Device as the Parent Phone” to route alerts
+                    to it. You can do this even if you no longer have access to
+                    the previous phone.
                   </li>
                   <li>
-                    <strong>Unregister a device.</strong> On the currently registered phone, tap “Unregister Parent Phone.”
+                    <strong>Unregister a device.</strong> On the currently
+                    registered phone, tap “Unregister Parent Phone.”
                   </li>
                 </ul>
                 <p>
-                  One device per account can receive these alerts, and registration requires notification permission. After registering or changing the phone, you may need to wait up to 5 minutes to switch again.
+                  One device per account can receive these alerts, and
+                  registration requires notification permission. After
+                  registering or changing the phone, you may need to wait up to
+                  5 minutes to switch again.
                 </p>
               </div>
             ),
@@ -491,8 +533,7 @@ const copy: Record<
         items: [
           {
             question: "Can I create unlimited routines?",
-            answer:
-              `You can register up to ${FREE_LIMITS.routinesPerChild} routines per child with Free and up to ${PRO_LIMITS.routinesPerChild} with Pro. Start small with routines that work for your child.`,
+            answer: `You can register up to ${FREE_LIMITS.routinesPerChild} routines per child with Free and up to ${PRO_LIMITS.routinesPerChild} with Pro. Start small with routines that work for your child.`,
           },
           {
             question: "What’s a good way to start when routines are hard?",
@@ -542,6 +583,11 @@ const copy: Record<
               "Apple ‘Hide My Email’ can make it look like a different account.",
             answer:
               "If you use Apple’s Hide My Email, it may be recognized as a different address from a regular email login. In that case, it may not automatically link to your existing email account.",
+          },
+          {
+            question: "What if I forgot which email address I signed up with?",
+            answer:
+              "Search for ‘21days’ in the inbox and spam folder of each email account you usually use to find the sign-up verification email. If you signed in with Google, Kakao, or Apple, look for 21days in Google’s connected apps, Kakao’s connected services, or Apple’s Sign in with Apple list.",
           },
         ],
       },
